@@ -2061,9 +2061,8 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
     const STORAGE_KEY = 'eggsoup-dsh-themes:selected';
     const DEFAULT_THEME = 'eggsoup-vitesse-nyx';
     const OVERRIDE_SOURCE = 'eggsoup-dsh-themes';
-    const REPO_URL = 'https://github.com/YL404/eggsoup-dsh-themes';
-    const REPO_LABEL = 'YL404/eggsoup-dsh-themes';
-    const AUTHOR_LABEL = 'eggsoup';
+    const SITE_URL = 'https://themes.hiburger.site';
+    const SITE_LABEL = 'themes.hiburger.site';
 
     // Theme previews borrow the real pixel-art backdrop and the palette
     // that gives each theme its identity. Nyx themes are dark-only and use
@@ -2125,8 +2124,8 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
       return theme.preview;
     };
     const UI_CSS = `
-/* Themes settings page: header with GitHub attribution, active theme summary,
-   and the Nyx dark series (3-col) grid. */
+/* Themes settings page: header with the theme gallery link, active theme
+   summary, and the Nyx dark series (3-col) grid. */
 .eggsoup-themes-section {
   display: flex;
   flex-direction: column;
@@ -2153,7 +2152,7 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
   font-weight: 600;
   line-height: 26px;
 }
-.eggsoup-themes-repo {
+.eggsoup-themes-site {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -2169,24 +2168,17 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
   transition: border-color .15s, background .15s, color .15s;
 }
 @media (hover: hover) {
-  .eggsoup-themes-repo:hover {
+  .eggsoup-themes-site:hover {
     border-color: var(--dsw-alias-border-l4);
     background: var(--dsw-alias-interactive-bg-hover);
     color: var(--dsw-alias-label-primary);
   }
 }
-.eggsoup-themes-repo:focus-visible {
+.eggsoup-themes-site:focus-visible {
   outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
   outline-offset: 2px;
 }
-.eggsoup-themes-repo-author {
-  font-weight: 500;
-  color: var(--dsw-alias-label-primary);
-}
-.eggsoup-themes-repo-sep {
-  opacity: 0.45;
-}
-.eggsoup-themes-repo-slug {
+.eggsoup-themes-site-label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2620,18 +2612,21 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
       },
     };
 
-    function GitHubIcon({ size = 13 }) {
+    function GlobeIcon({ size = 13 }) {
       return h('svg', {
         width: size,
         height: size,
         viewBox: '0 0 16 16',
-        fill: 'currentColor',
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 1.3,
+        strokeLinecap: 'round',
         'aria-hidden': 'true',
         focusable: 'false',
       },
-        h('path', {
-          d: 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z',
-        }),
+        h('circle', { cx: 8, cy: 8, r: 6 }),
+        h('path', { d: 'M2 8h12' }),
+        h('path', { d: 'M8 2c1.7 1.8 2.6 3.8 2.6 6S9.7 12.2 8 14c-1.7-1.8-2.6-3.8-2.6-6S6.3 3.8 8 2Z' }),
       );
     }
 
@@ -2749,17 +2744,15 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
           h('div', { className: 'eggsoup-themes-title-row' },
             h('h2', { className: 'eggsoup-themes-title' }, text('title', 'Themes')),
             h('a', {
-              className: 'eggsoup-themes-repo',
-              href: REPO_URL,
+              className: 'eggsoup-themes-site',
+              href: SITE_URL,
               target: '_blank',
               rel: 'noopener noreferrer',
-              title: REPO_URL,
-              'aria-label': text('repo.aria', `${AUTHOR_LABEL} — GitHub repository ${REPO_LABEL} (opens in new tab)`),
+              title: SITE_URL,
+              'aria-label': text('site.aria', `Eggsoup theme gallery — ${SITE_LABEL} (opens in new tab)`),
             },
-              h(GitHubIcon, { size: 13 }),
-              h('span', { className: 'eggsoup-themes-repo-author' }, AUTHOR_LABEL),
-              h('span', { className: 'eggsoup-themes-repo-sep', 'aria-hidden': 'true' }, '·'),
-              h('span', { className: 'eggsoup-themes-repo-slug' }, REPO_LABEL),
+              h(GlobeIcon, { size: 13 }),
+              h('span', { className: 'eggsoup-themes-site-label' }, SITE_LABEL),
               h('span', { 'aria-hidden': 'true' }, '↗'),
             ),
           ),
@@ -2834,7 +2827,7 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
           en: {
             title: 'Themes',
             description: 'Choose a theme from the Nyx dark series (dark appearance only). Resetting to default removes the theme layer.',
-            'repo.aria': 'eggsoup — GitHub repository YL404/eggsoup-dsh-themes (opens in new tab)',
+            'site.aria': 'Eggsoup theme gallery — themes.hiburger.site (opens in new tab)',
             'status.active': 'Current',
             'action.reset': 'Reset to default',
             'action.switchDark': 'Switch to dark',
@@ -2862,7 +2855,7 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
           zh: {
             title: '主题',
             description: '选择 Nyx 暗夜系列深色主题（仅在深色外观下生效）；点击“恢复默认”会移除主题层。',
-            'repo.aria': 'eggsoup — GitHub 仓库 YL404/eggsoup-dsh-themes（在新标签页打开）',
+            'site.aria': 'Eggsoup 主题画廊 — themes.hiburger.site（在新标签页打开）',
             'status.active': '当前',
             'action.reset': '恢复默认',
             'action.switchDark': '切换为深色',
