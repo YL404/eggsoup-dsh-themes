@@ -2612,7 +2612,7 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
       },
     };
 
-    function GlobeIcon({ size = 13 }) {
+    function InfoIcon({ size = 13 }) {
       return h('svg', {
         width: size,
         height: size,
@@ -2625,8 +2625,8 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
         focusable: 'false',
       },
         h('circle', { cx: 8, cy: 8, r: 6 }),
-        h('path', { d: 'M2 8h12' }),
-        h('path', { d: 'M8 2c1.7 1.8 2.6 3.8 2.6 6S9.7 12.2 8 14c-1.7-1.8-2.6-3.8-2.6-6S6.3 3.8 8 2Z' }),
+        h('path', { d: 'M8 7.4v4' }),
+        h('circle', { cx: 8, cy: 5, r: 0.75, fill: 'currentColor', stroke: 'none' }),
       );
     }
 
@@ -2749,10 +2749,10 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
               target: '_blank',
               rel: 'noopener noreferrer',
               title: SITE_URL,
-              'aria-label': text('site.aria', `Eggsoup theme gallery — ${SITE_LABEL} (opens in new tab)`),
+              'aria-label': text('site.aria', `About themes — ${SITE_LABEL} (opens in new tab)`),
             },
-              h(GlobeIcon, { size: 13 }),
-              h('span', { className: 'eggsoup-themes-site-label' }, SITE_LABEL),
+              h(InfoIcon, { size: 13 }),
+              h('span', { className: 'eggsoup-themes-site-label' }, text('site.label', 'About themes')),
               h('span', { 'aria-hidden': 'true' }, '↗'),
             ),
           ),
@@ -2827,7 +2827,8 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
           en: {
             title: 'Themes',
             description: 'Choose a theme from the Nyx dark series (dark appearance only). Resetting to default removes the theme layer.',
-            'site.aria': 'Eggsoup theme gallery — themes.hiburger.site (opens in new tab)',
+            'site.label': 'About themes',
+            'site.aria': 'About themes — themes.hiburger.site (opens in new tab)',
             'status.active': 'Current',
             'action.reset': 'Reset to default',
             'action.switchDark': 'Switch to dark',
@@ -2855,7 +2856,8 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
           zh: {
             title: '主题',
             description: '选择 Nyx 暗夜系列深色主题（仅在深色外观下生效）；点击“恢复默认”会移除主题层。',
-            'site.aria': 'Eggsoup 主题画廊 — themes.hiburger.site（在新标签页打开）',
+            'site.label': '关于主题',
+            'site.aria': '关于主题 — themes.hiburger.site（在新标签页打开）',
             'status.active': '当前',
             'action.reset': '恢复默认',
             'action.switchDark': '切换为深色',
