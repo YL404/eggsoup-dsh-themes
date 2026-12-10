@@ -18,7 +18,7 @@ One theme manager plugin for the DSH web UI. It carries fifteen static dark them
 - Fields of the Shire Nyx
 - Gruvbox Nyx
 - Flexoki Dark Nyx
-- OpenChamber Dark Nyx
+- Redshift Nyx
 
 Selecting a theme installs one `--dsw-*` token-override layer over the active DSH appearance, so the built-in Appearance setting stays authoritative. The Nyx themes are dark-only. The plugin swaps the selected theme's surface stylesheet and stores the selection in browser `localStorage`. Choosing **Reset to default** removes the override layer. Each theme card shows a miniature interface built from the theme's own palette and reuses its real pixel-art backdrop.
 

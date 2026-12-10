@@ -1955,7 +1955,7 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
   },
   {
     "id": "eggsoup-openchamber-dark-nyx",
-    "name": "OpenChamber Dark Nyx",
+    "name": "Redshift Nyx",
     "colors": {
       "canvas": "#120f0e",
       "chrome": "#120f0e",
@@ -2855,7 +2855,7 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
             'theme.eggsoup-fields-of-the-shire-nyx': 'Fields of the Shire Nyx',
             'theme.eggsoup-gruvbox-nyx': 'Gruvbox Nyx',
             'theme.eggsoup-flexoki-dark-nyx': 'Flexoki Dark Nyx',
-            'theme.eggsoup-openchamber-dark-nyx': 'OpenChamber Dark Nyx',
+            'theme.eggsoup-openchamber-dark-nyx': 'Redshift Nyx',
             'badge.default': 'Follows appearance',
             'badge.darkOnly': 'Dark only',
           },
@@ -2883,7 +2883,7 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
             'theme.eggsoup-fields-of-the-shire-nyx': '牧野夜',
             'theme.eggsoup-gruvbox-nyx': '复古夜',
             'theme.eggsoup-flexoki-dark-nyx': '朱墨夜',
-            'theme.eggsoup-openchamber-dark-nyx': '暖阁夜',
+            'theme.eggsoup-openchamber-dark-nyx': '红移夜',
             'badge.default': '跟随外观',
             'badge.darkOnly': '仅深色',
           },
