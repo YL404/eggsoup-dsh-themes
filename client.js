@@ -2155,23 +2155,41 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
 .eggsoup-themes-site {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   max-width: 100%;
-  padding: 3px 9px;
-  border: 0.5px solid var(--dsw-alias-border-l2);
+  padding: 4px 11px;
+  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 62%, transparent);
   border-radius: 999px;
-  background: var(--dsw-alias-bg-layer-1);
-  color: var(--dsw-alias-label-secondary);
-  font-size: 11.5px;
-  line-height: 17px;
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--dsw-alias-brand-primary) 32%, transparent), color-mix(in srgb, var(--dsw-alias-brand-primary) 10%, transparent)),
+    var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
   text-decoration: none;
-  transition: border-color .15s, background .15s, color .15s;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--dsw-alias-label-primary) 20%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--dsw-alias-brand-primary) 14%, transparent),
+    0 2px 16px color-mix(in srgb, var(--dsw-alias-brand-primary) 34%, transparent);
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.eggsoup-themes-site svg {
+  color: var(--dsw-alias-brand-primary);
+}
+.eggsoup-themes-site-arrow {
+  color: var(--dsw-alias-brand-primary);
 }
 @media (hover: hover) {
   .eggsoup-themes-site:hover {
-    border-color: var(--dsw-alias-border-l4);
-    background: var(--dsw-alias-interactive-bg-hover);
-    color: var(--dsw-alias-label-primary);
+    border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 90%, transparent);
+    background:
+      linear-gradient(115deg, color-mix(in srgb, var(--dsw-alias-brand-primary) 42%, transparent), color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent)),
+      var(--dsw-alias-bg-layer-1);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--dsw-alias-label-primary) 26%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, transparent),
+      0 3px 22px color-mix(in srgb, var(--dsw-alias-brand-primary) 52%, transparent);
   }
 }
 .eggsoup-themes-site:focus-visible {
@@ -2753,7 +2771,7 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
             },
               h(InfoIcon, { size: 13 }),
               h('span', { className: 'eggsoup-themes-site-label' }, text('site.label', 'About themes')),
-              h('span', { 'aria-hidden': 'true' }, '↗'),
+              h('span', { className: 'eggsoup-themes-site-arrow', 'aria-hidden': 'true' }, '↗'),
             ),
           ),
           h('p', { className: 'eggsoup-themes-description' }, text('description', 'Choose a theme for the interface.')),
