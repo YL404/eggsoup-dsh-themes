@@ -2139,13 +2139,6 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
   flex-direction: column;
   gap: 6px;
 }
-.eggsoup-themes-title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-}
 .eggsoup-themes-title {
   margin: 0;
   font-size: 18px;
@@ -2316,9 +2309,19 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
 }
 .eggsoup-themes-group-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+.eggsoup-themes-group-head-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.eggsoup-themes-group-head .eggsoup-themes-site {
+  margin-left: auto;
 }
 .eggsoup-themes-group-title {
   margin: 0;
@@ -2757,23 +2760,22 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
         );
       };
 
+      const siteLink = h('a', {
+        className: 'eggsoup-themes-site',
+        href: SITE_URL,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        title: SITE_URL,
+        'aria-label': text('site.aria', `About themes — ${SITE_LABEL} (opens in new tab)`),
+      },
+        h(InfoIcon, { size: 13 }),
+        h('span', { className: 'eggsoup-themes-site-label' }, text('site.label', 'About themes')),
+        h('span', { className: 'eggsoup-themes-site-arrow', 'aria-hidden': 'true' }, '↗'),
+      );
+
       return h('section', { className: 'eggsoup-themes-section' },
         h('header', { className: 'eggsoup-themes-header' },
-          h('div', { className: 'eggsoup-themes-title-row' },
-            h('h2', { className: 'eggsoup-themes-title' }, text('title', 'Themes')),
-            h('a', {
-              className: 'eggsoup-themes-site',
-              href: SITE_URL,
-              target: '_blank',
-              rel: 'noopener noreferrer',
-              title: SITE_URL,
-              'aria-label': text('site.aria', `About themes — ${SITE_LABEL} (opens in new tab)`),
-            },
-              h(InfoIcon, { size: 13 }),
-              h('span', { className: 'eggsoup-themes-site-label' }, text('site.label', 'About themes')),
-              h('span', { className: 'eggsoup-themes-site-arrow', 'aria-hidden': 'true' }, '↗'),
-            ),
-          ),
+          h('h2', { className: 'eggsoup-themes-title' }, text('title', 'Themes')),
           h('p', { className: 'eggsoup-themes-description' }, text('description', 'Choose a theme for the interface.')),
         ),
         h('div', { className: 'eggsoup-themes-status-stack' },
@@ -2806,10 +2808,13 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
         ),
         h('div', { className: 'eggsoup-themes-group' },
           h('div', { className: 'eggsoup-themes-group-head' },
-            h('h3', { className: 'eggsoup-themes-group-title' }, text('group.nyx', 'Nyx dark series')),
-            h('span', { className: 'eggsoup-themes-group-meta' },
-              `${text('badge.darkOnly', 'Dark only')} · ${nyxThemes.length}`,
+            h('div', { className: 'eggsoup-themes-group-head-main' },
+              h('h3', { className: 'eggsoup-themes-group-title' }, text('group.nyx', 'Nyx dark series')),
+              h('span', { className: 'eggsoup-themes-group-meta' },
+                `${text('badge.darkOnly', 'Dark only')} · ${nyxThemes.length}`,
+              ),
             ),
+            siteLink,
           ),
           h('div', {
             className: 'eggsoup-themes-grid-nyx',
