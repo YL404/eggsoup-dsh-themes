@@ -2557,6 +2557,116 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
 }
 `;
 
+    // Model picker skin: DSH keeps its two-level menu (root -> model/effort),
+    // so this only restyles the selected model row and turns the effort pane
+    // into a segmented control. It reads the active theme's tokens, so one
+    // copy serves every theme and no per-theme colors are baked in.
+    const THEME_SKIN_CSS = `
+body[data-ds-dark-theme] [data-menu-material='translucent'] section[data-menu-group] > button[role='menuitemradio'][aria-checked='true'] {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--dsw-alias-brand-primary) 18%, transparent) 0%, color-mix(in srgb, var(--dsw-alias-brand-primary-new-colorprimary-new-color) 8%, transparent) 60%, transparent 100%) !important;
+  box-shadow:
+    inset 0 -1px 0 color-mix(in srgb, var(--dsw-alias-brand-primary) 32%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 0 1px color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent) !important;
+}
+
+/* The effort pane is the menu's only list whose options are direct children,
+   so this selector cannot reach the provider-grouped model list. */
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']) {
+  position: relative;
+  display: flex;
+  gap: 0;
+  min-width: min(280px, calc(100vw - 40px));
+  padding: 3px;
+  overflow: visible !important;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.045) !important;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
+}
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> :nth-child(2):last-child) { --eggsoup-effort-n: 2; }
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> :nth-child(3):last-child) { --eggsoup-effort-n: 3; }
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> :nth-child(4):last-child) { --eggsoup-effort-n: 4; }
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> :nth-child(5):last-child) { --eggsoup-effort-n: 5; }
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> :nth-child(6):last-child) { --eggsoup-effort-n: 6; }
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> :nth-child(7):last-child) { --eggsoup-effort-n: 7; }
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> :nth-child(2)[aria-checked='true']) { --eggsoup-effort-c: 1; }
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> :nth-child(3)[aria-checked='true']) { --eggsoup-effort-c: 2; }
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> :nth-child(4)[aria-checked='true']) { --eggsoup-effort-c: 3; }
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> :nth-child(5)[aria-checked='true']) { --eggsoup-effort-c: 4; }
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> :nth-child(6)[aria-checked='true']) { --eggsoup-effort-c: 5; }
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> :nth-child(7)[aria-checked='true']) { --eggsoup-effort-c: 6; }
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> button[aria-checked='true'])::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / var(--eggsoup-effort-n, 1));
+  transform: translateX(calc(var(--eggsoup-effort-c, 0) * 100%));
+  border-radius: 8px;
+  pointer-events: none;
+  background:
+    radial-gradient(100% 60% at 50% 0%, rgba(255, 255, 255, 0.16), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, color-mix(in srgb, var(--dsw-alias-brand-primary) 42%, transparent), color-mix(in srgb, var(--dsw-alias-brand-primary-new-colorprimary-new-color) 20%, transparent)),
+    color-mix(in srgb, var(--dsw-alias-bg-layer-2) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -8px 14px -10px color-mix(in srgb, var(--dsw-alias-brand-primary) 60%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--dsw-alias-brand-primary) 28%, transparent),
+    0 4px 12px -6px color-mix(in srgb, var(--dsw-alias-brand-primary) 55%, transparent);
+  transition: transform 0.32s cubic-bezier(0.3, 0.8, 0.25, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']):has(> button[aria-checked='true'])::before {
+    transition: none;
+  }
+}
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']) > button {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  height: 26px;
+  justify-content: center;
+  gap: 0;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: none !important;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  white-space: nowrap;
+}
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']) > button > span:first-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']) > button > span:first-child > span {
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']) > button > span:last-child {
+  display: none;
+}
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']) > button:is(:hover, [aria-checked='true']) {
+  color: var(--dsw-alias-label-primary);
+}
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']) > button[aria-checked='true'] {
+  font-weight: 600;
+}
+body[data-ds-dark-theme] [data-menu-material='translucent'] > div:has(> button[role='menuitemradio']) > button:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--dsw-focus-ring-color);
+}
+`;
+
     const byId = id => THEMES.find(theme => theme.id === id);
     let themeService = null;
     let overrideDisposer = null;
@@ -2577,7 +2687,10 @@ body[data-ds-dark-theme] [data-plugin-bar][data-natural][data-compact]::after {
       notify();
     };
     const setThemeCss = id => {
-      if (themeCssTag !== null) themeCssTag.textContent = byId(id)?.css ?? '';
+      if (themeCssTag !== null) {
+        const theme = byId(id);
+        themeCssTag.textContent = theme === undefined ? '' : `${theme.css}\n${THEME_SKIN_CSS}`;
+      }
     };
     const readStored = () => {
       try { return window.localStorage.getItem(STORAGE_KEY); } catch { return null; }
