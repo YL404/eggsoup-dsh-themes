@@ -20,7 +20,7 @@ One theme manager plugin for the DSH web UI. It carries fifteen static dark them
 - Flexoki Dark Nyx
 - Redshift Nyx
 
-Selecting a theme installs one `--dsw-*` token-override layer over the active DSH appearance, so the built-in Appearance setting stays authoritative. A small model-picker skin rides along: the selected model row takes the theme's accent gradient, and the effort pane becomes a segmented control with a sliding indicator. It reads theme tokens only and relies on the menu's internal `data-menu-material` / `data-menu-group` hooks plus its `menuitemradio` rows, so a future DSH menu refactor can drop the skin without affecting the rest of the theme. The Nyx themes are dark-only. The plugin swaps the selected theme's surface stylesheet and stores the selection in browser `localStorage`. Choosing **Reset to default** removes the override layer. Each theme card shows a miniature interface built from the theme's own palette and reuses its real pixel-art backdrop.
+Selecting a theme installs one `--dsw-*` token-override layer over the active DSH appearance, so the built-in Appearance setting stays authoritative. The Nyx themes are dark-only. The plugin swaps the selected theme's surface stylesheet and stores the selection in browser `localStorage`. Choosing **Reset to default** removes the override layer. Each theme card shows a miniature interface built from the theme's own palette and reuses its real pixel-art backdrop.
 
 The plugin does not import external theme files. The T3 Nyx themes are declared as compact specs in `NYX_SPECS` and expanded via `buildNyxTokens` / `buildNyxCss` in `client.js`.
 
